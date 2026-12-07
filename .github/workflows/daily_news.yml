@@ -62,8 +62,8 @@ jobs:
               echo "should_send=false" >> $GITHUB_OUTPUT
             fi
           else
-            # 定時排程: 每 3 天一次 (例如 1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31 號)
-            DAY=$(date +%-d)
+            # 定時排程: 每 3 天一次 (以台灣時間計算，例如 1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31 號)
+            DAY=$(TZ='Asia/Taipei' date +%-d)
             if [ $(( DAY % 3 )) -eq 1 ]; then
               echo "今日 ($DAY 號) 符合每 3 日推播週期，啟動 LINE 發布！"
               echo "should_send=true" >> $GITHUB_OUTPUT
